@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "SKILLS_QUIET=1 GIT_SSH_COMMAND=\"ssh -o BatchMode=yes -o ConnectTimeout=5\" make -s -C \"$CLAUDE_PROJECT_DIR\" update_skills",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
